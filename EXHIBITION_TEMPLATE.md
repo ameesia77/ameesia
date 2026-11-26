@@ -15,7 +15,7 @@ Please fill out this template for each exhibition/project. Copy and paste for ea
 **Category:** (Exhibition / Online Sale / Writing / Speaking / Curation)
 **Date Range:** (e.g., November 7-10, 2025)
 **Year:** (for sorting)
-**Your Role:** (e.g., Co-Founder & CEO, Head of Marketing & Curation, Curator)
+**Your Role:** (e.g., Co-Founder, Head of Marketing & Curation, Curator)
 **Location:** (City, Country - if applicable)
 **Venue:** (Gallery name, fair name, specific location)
 
@@ -106,7 +106,7 @@ Please fill out this template for each exhibition/project. Copy and paste for ea
 **Category:** Exhibition
 **Date Range:** November 7-10, 2025
 **Year:** 2025
-**Your Role:** Co-Founder & CEO, AUTOMATA
+**Your Role:** Co-Founder, AUTOMATA
 **Location:** Paris, France
 **Venue:** Grand Palais, Paris Photo Fair
 
