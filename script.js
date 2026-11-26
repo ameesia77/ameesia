@@ -488,6 +488,16 @@ document.addEventListener('DOMContentLoaded', async function() {
             </div>
         `;
 
+        // Cover image at the top for pages with per-artist sections
+        const hasArtistSections = p.artistSections && p.artistSections.length > 0;
+        if (hasArtistSections && p.coverImage) {
+            sections += `
+                <div class="gallery-hero detail-top-hero">
+                    <img src="${p.coverImage}${cacheBust}" alt="${p.title}">
+                </div>
+            `;
+        }
+
         // Full description (skip if embedded essay is present)
         if (p.fullDescription && !(p.embeddedEssay && p.embeddedEssay.length > 0)) {
             const paragraphs = p.fullDescription.split('\n\n').filter(s => s.trim());
@@ -496,6 +506,35 @@ document.addEventListener('DOMContentLoaded', async function() {
                     ${paragraphs.map(para => para.trim() === '---' ? '<hr class="text-divider">' : `<p>${para}</p>`).join('')}
                 </div>
             `;
+        }
+
+        // Per-artist sections: artwork image above each artist's text
+        if (hasArtistSections) {
+            sections += `<div class="artist-sections">`;
+            p.artistSections.forEach(sec => {
+                const url = sec.url || artistLinks[sec.name];
+                const imgs = sec.images || [];
+                sections += `
+                    <section class="artist-section">
+                        <div class="artist-figures${imgs.length > 1 ? ' artist-figures-pair' : ''}">
+                            ${imgs.map(im => `
+                                <figure class="artist-figure">
+                                    <div class="gallery-item">
+                                        <img src="${im.src}${cacheBust}" alt="${(im.caption || sec.name).replace(/<[^>]+>/g, '')}" loading="lazy">
+                                    </div>
+                                    ${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}
+                                </figure>
+                            `).join('')}
+                        </div>
+                        <h2 class="artist-section-name">${url ? `<a href="${url}" target="_blank" rel="noopener">${sec.name}</a>` : sec.name}</h2>
+                        <div class="artist-section-text">
+                            ${(sec.paragraphs || []).map(para => `<p>${para}</p>`).join('')}
+                            ${url ? `<p class="artist-section-site"><a href="${url}" class="text-link" target="_blank" rel="noopener">${url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} &rarr;</a></p>` : ''}
+                        </div>
+                    </section>
+                `;
+            });
+            sections += `</div>`;
         }
 
         // Embedded essay (full text on page)
@@ -592,7 +631,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         if (hasImages || hasVideos) {
             sections += `<div class="detail-gallery">`;
 
-            if (p.coverImage) {
+            if (p.coverImage && !hasArtistSections) {
                 sections += `
                     <div class="gallery-hero">
                         <img src="${p.coverImage}${cacheBust}" alt="${p.title}" loading="lazy">
