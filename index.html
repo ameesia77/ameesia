@@ -149,6 +149,32 @@
             </div>
         </main>
 
+        <!-- Signup -->
+        <section class="signup" id="signup">
+            <div class="signup-inner">
+                <div class="signup-text">
+                    <h2 class="signup-title">Stay updated</h2>
+                    <p class="signup-lede">Want to hear about Ameesia&rsquo;s projects, releases and exhibitions? Sign up here.</p>
+                </div>
+                <form class="signup-form" id="signup-form" novalidate>
+                    <div class="signup-fields">
+                        <label class="signup-field">
+                            <span>First name</span>
+                            <input type="text" name="firstName" autocomplete="given-name" maxlength="80" required>
+                        </label>
+                        <label class="signup-field">
+                            <span>Email</span>
+                            <input type="email" name="email" autocomplete="email" maxlength="200" required>
+                        </label>
+                        <input type="text" name="website" class="signup-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <button type="submit" class="signup-button">Sign up</button>
+                    </div>
+                    <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+                    <p class="signup-note">Occasional emails only. You can unsubscribe at any time.</p>
+                </form>
+            </div>
+        </section>
+
         <!-- Footer -->
         <footer class="footer">
             <div class="footer-inner">

@@ -947,6 +947,66 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
 
     // ===========================
+    // Signup Form (saves to a Google Sheet)
+    // ===========================
+
+    // Web app URL of the Apps Script attached to the signup sheet
+    const SIGNUP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxvPBNls3wqDIsFBdHuEDSmZyfDo5w64DV4leZdKv7uLUvCD7_LRc47Mz9b3ZnSctOk/exec';
+
+    const signupForm = document.getElementById('signup-form');
+    const signupStatus = document.getElementById('signup-status');
+
+    if (signupForm) {
+        signupForm.addEventListener('input', () => {
+            signupStatus.textContent = '';
+            signupStatus.classList.remove('is-error');
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = new FormData(signupForm);
+            const firstName = (data.get('firstName') || '').toString().trim();
+            const email = (data.get('email') || '').toString().trim();
+            const button = signupForm.querySelector('.signup-button');
+
+            signupStatus.classList.remove('is-error');
+            if (!firstName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                signupStatus.textContent = 'Please add your first name and a valid email.';
+                signupStatus.classList.add('is-error');
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Signing up…';
+            try {
+                if (!SIGNUP_ENDPOINT) throw new Error('Signup endpoint not set');
+                // Apps Script does not send CORS headers, so the reply is opaque:
+                // a completed request counts as saved.
+                await fetch(SIGNUP_ENDPOINT, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: new URLSearchParams({
+                        firstName,
+                        email,
+                        website: (data.get('website') || '').toString(),
+                        page: getRoute() || 'home'
+                    })
+                });
+                signupForm.reset();
+                signupForm.classList.add('is-done');
+                signupStatus.textContent = `Thank you, ${firstName}. You are on the list.`;
+            } catch (err) {
+                console.error('Signup failed:', err);
+                signupStatus.innerHTML = 'Something went wrong. Please email <a href="mailto:ameesia@gmail.com">ameesia@gmail.com</a> instead.';
+                signupStatus.classList.add('is-error');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Sign up';
+            }
+        });
+    }
+
+    // ===========================
     // Back Link Handler (delegated)
     // ===========================
 
