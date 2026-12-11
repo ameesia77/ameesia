@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
 
     function showAboutPage() {
-        setMeta('About — Ameesia Marold', 'Curator and artist strategist working across digital art, contemporary art, and live experience.');
+        setMeta('About — Ameesia Marold', 'Curator and artist strategist working across contemporary art, live experience, and digital art.');
         setActiveNav('about');
         showSection('about-page');
         mainContainer.style.display = '';
